@@ -4,6 +4,17 @@ class LastSeenIssuesController < ApplicationController
     # all helpers must be added, column_content can be patched by another plugin and other new methods calls will be undefined
     helper :all
 
+    # With helper :all, ProjectsQueriesHelper/UserQueriesHelper can end up before QueriesHelper in the lookup chain
+    # (it happens on Redmine 7.0). ProjectsQueriesHelper#column_value returns nil for non-Project items (no super),
+    # so all issue cells were rendered empty. For issues go directly to QueriesHelper#column_value
+    # (including the overrides prepended to it by other plugins, e.g. additionals).
+    helper do
+        def column_value(column, item, value)
+            return super unless item.is_a?(Issue)
+            QueriesHelper.instance_method(:column_value).bind_call(self, column, item, value)
+        end
+    end
+
     def open_popup
         return render :action => 'open_popup'
     end

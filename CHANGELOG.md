@@ -1,3 +1,7 @@
+## 1.3.0
+
+* Redmine 7.0 Compatibility
+
 ## v1.2.1
 
 * [Change header link name](https://github.com/famiprog/redmine_last_seen_issues/pull/7)

@@ -3,9 +3,15 @@ var lastSeenIssuesKey = "last_seen_issues";
 var queryIdKey = "last_seen_issues_query_id";
 
 $(document).ready(function () {
-    var $login_menu = $("div#loggedas");
     var $li = $(".last-seen-issues");
-    $li.prependTo($login_menu);
+    var $login_menu = $("div#loggedas");
+    if ($login_menu.length > 0) {
+        $li.prependTo($login_menu);
+    } else {
+        // Redmine 7 has no "Logged in as" div: the account menu is a dropdown under the avatar,
+        // so show the entry directly in the top bar, before the avatar (.top-menu__links: styled like the other top links)
+        $("<div class='top-menu__links'></div>").append($li).prependTo($("#top-menu .profile-menu"));
+    }
 });
 
 function updateLastSeenIssues(issueId, displayLimit) {
